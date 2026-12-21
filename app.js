@@ -94,3 +94,7 @@ $('salir').addEventListener('click', async () => {
   await db.auth.signOut();
   location.reload();
 });
+$('salir').addEventListener('click', async () => {
+  await db.auth.signOut({ scope: 'local' });
+  location.reload();
+});
