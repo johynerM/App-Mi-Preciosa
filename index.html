@@ -11,6 +11,9 @@
     [hidden] { display:none !important; }
     #login { flex-direction:column; max-width:320px; margin:80px auto; padding:20px; }
     #aviso { text-align:center; color:var(--rosa); padding:0 16px; }
+    #nueva-capsula { flex-direction:column; }
+    textarea { font:inherit; border:0; border-radius:10px; padding:11px; background:#fff; color:#1d2147; }
+    #capsulas li { display:block; padding:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -34,9 +37,18 @@
       </form>
       <p id="vacio" hidden>Todavía no hay sueños. Escribe el primero.</p>
       <ul id="lista"></ul>
+      <h1>Cápsula del tiempo</h1>
+      <form id="nueva-capsula">
+        <input id="titulo" placeholder="Título" aria-label="Título" maxlength="60" required>
+        <textarea id="mensaje" rows="5" placeholder="Tu mensaje" aria-label="Mensaje" maxlength="3000" required></textarea>
+        <label>Se abre el <input id="abre" type="date" value="2026-12-25" required></label>
+        <button>Guardar cápsula</button>
+      </form>
+      <ul id="capsulas"></ul>
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="app.js"></script>
+  <script src="capsula.js"></script>
 </body>
 </html>
