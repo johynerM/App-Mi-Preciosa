@@ -39,6 +39,7 @@ $('nuevo-evento').addEventListener('submit', async (e) => {
   });
   if (error) return avisar(error.message);
   e.target.reset();
+  notificar('evento');
   cargarAgenda();
 });
 

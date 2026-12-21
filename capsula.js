@@ -30,6 +30,7 @@ $('nueva-capsula').addEventListener('submit', async (e) => {
   boton.disabled = false;
   if (error) return avisar(error.message);
   e.target.reset();
+  notificar('capsula');
   cargarCapsulas();
 });
 

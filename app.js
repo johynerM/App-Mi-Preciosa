@@ -10,6 +10,7 @@ async function cambiar(consulta) {
   const { error } = await consulta;
   await cargar();
   if (error) avisar('No se pudo guardar. Revisa tu internet.');
+  return !error;
 }
 
 function pintarContador(fecha) {
@@ -50,7 +51,7 @@ async function cargar() {
     db.from('suenos').select('*').order('id'),
     db.from('ajustes').select('fecha').maybeSingle()
   ]);
-  if (suenos.error || ajustes.error) return avisar('No se pudo cargar. Revisa tu internet.');
+  if (suenos.error || ajustes.error) return avisar((suenos.error || ajustes.error).message);
   avisar();
   pintarSuenos(suenos.data);
   pintarContador(ajustes.data?.fecha);
@@ -82,7 +83,7 @@ $('nuevo').addEventListener('submit', (e) => {
   const texto = $('sueno').value.trim();
   if (!texto) return;
   e.target.reset();
-  cambiar(db.from('suenos').insert({ texto }));
+  cambiar(db.from('suenos').insert({ texto })).then((ok) => ok && notificar('sueno'));
 });
 
 // Al volver a la app, trae lo que haya cambiado la otra persona

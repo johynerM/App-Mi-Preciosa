@@ -55,6 +55,7 @@ $('nuevo-lugar').addEventListener('submit', async (e) => {
   if (error) return avisar(error.message);
   e.target.reset();
   quitarPunto();
+  notificar('lugar');
   cargarLugares();
 });
 

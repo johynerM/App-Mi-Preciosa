@@ -14,3 +14,13 @@ self.addEventListener('fetch', (e) => {
       .catch(() => caches.match(e.request))
   );
 });
+
+self.addEventListener('install', () => self.skipWaiting());
+self.addEventListener('push', (e) => {
+  const cuerpo = e.data ? e.data.text() : 'Hay algo nuevo';
+  e.waitUntil(self.registration.showNotification('Nosotros', { body: cuerpo, icon: 'icon-192.png' }));
+});
+self.addEventListener('notificationclick', (e) => {
+  e.notification.close();
+  e.waitUntil(clients.openWindow('./'));
+});
