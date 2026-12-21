@@ -1,7 +1,9 @@
-// Primero internet (así llegan las actualizaciones); sin conexión usa la copia guardada
+// Primero internet; sin conexión usa la copia. Nunca guarda datos de Supabase.
 const CACHE = 'nosotros-v1';
 self.addEventListener('fetch', (e) => {
-  if (e.request.method !== 'GET') return;
+  const url = new URL(e.request.url);
+  const propio = url.origin === location.origin || url.hostname === 'cdn.jsdelivr.net';
+  if (e.request.method !== 'GET' || !propio) return;
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })
       .then((res) => {

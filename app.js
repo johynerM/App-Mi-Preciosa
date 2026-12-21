@@ -1,21 +1,24 @@
+const db = supabase.createClient(
+  'https://xyczebwnbdkvgtkwunas.supabase.co',
+  'sb_publishable_CddX6vYOl7TWLWAox8oFxg_-fDgQXx4'
+);
 const $ = (id) => document.getElementById(id);
-let suenos = JSON.parse(localStorage.getItem('suenos')) || [];
+const avisar = (texto = '') => { $('aviso').textContent = texto; };
 
-// Contador: compara solo fechas (sin horas) para evitar errores de zona horaria
-function pintarContador() {
-  const fecha = localStorage.getItem('fecha');
+// Ejecuta un cambio en la base de datos, avisa si falla y vuelve a cargar
+async function cambiar(consulta) {
+  const { error } = await consulta;
+  await cargar();
+  if (error) avisar('No se pudo guardar. Revisa tu internet.');
+}
+
+function pintarContador(fecha) {
   if (!fecha) return;
   const [a, m, d] = fecha.split('-').map(Number);
   const hoy = new Date();
-  const dias = (Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(a, m - 1, d)) / 86400000;
   $('fecha').value = fecha;
-  $('dias').textContent = dias;
+  $('dias').textContent = (Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(a, m - 1, d)) / 86400000;
   $('texto').textContent = 'días juntos';
-}
-
-function guardar() {
-  localStorage.setItem('suenos', JSON.stringify(suenos));
-  pintarSuenos();
 }
 
 function crearBoton(texto, clase, accion) {
@@ -26,39 +29,63 @@ function crearBoton(texto, clase, accion) {
   return boton;
 }
 
-function pintarSuenos() {
-  $('lista').replaceChildren(...suenos.map((s, i) => {
+function pintarSuenos(suenos) {
+  $('lista').replaceChildren(...suenos.map((s) => {
     const li = document.createElement('li');
     li.className = s.cumplido ? 'cumplido' : '';
-    const marcar = crearBoton(s.texto, 'marcar', () => { s.cumplido = !s.cumplido; guardar(); });
-    marcar.setAttribute('aria-pressed', s.cumplido);
-    const borrar = crearBoton('Borrar', 'borrar', () => {
-      suenos.splice(i, 1);
-      guardar();
-    });
-    li.append(marcar, borrar);
+    li.append(
+      crearBoton(s.texto, 'marcar', () =>
+        cambiar(db.from('suenos').update({ cumplido: !s.cumplido }).eq('id', s.id))),
+      crearBoton('Borrar', 'borrar', () => {
+        if (confirm('¿Borrar este sueño para los dos?')) cambiar(db.from('suenos').delete().eq('id', s.id));
+      })
+    );
     return li;
   }));
   $('vacio').hidden = suenos.length > 0;
 }
 
+async function cargar() {
+  const [suenos, ajustes] = await Promise.all([
+    db.from('suenos').select('*').order('id'),
+    db.from('ajustes').select('fecha').maybeSingle()
+  ]);
+  if (suenos.error || ajustes.error) return avisar('No se pudo cargar. Revisa tu internet.');
+  avisar();
+  pintarSuenos(suenos.data);
+  pintarContador(ajustes.data?.fecha);
+}
+
+async function iniciar() {
+  const { data } = await db.auth.getSession();
+  $('login').hidden = !!data.session;
+  $('login').style.display = data.session ? '' : 'flex';
+  $('app').hidden = !data.session;
+  if (data.session) await cargar();
+}
+
+$('login').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({ email: $('correo').value, password: $('clave').value });
+  if (error) return avisar('Correo o contraseña incorrectos.');
+  avisar();
+  iniciar();
+});
+
 $('fecha').max = new Date().toLocaleDateString('en-CA');
 $('fecha').addEventListener('change', (e) => {
-  if (!e.target.value) return;
-  localStorage.setItem('fecha', e.target.value);
-  pintarContador();
+  if (e.target.value) cambiar(db.from('ajustes').upsert({ id: 1, fecha: e.target.value }));
 });
 
 $('nuevo').addEventListener('submit', (e) => {
   e.preventDefault();
   const texto = $('sueno').value.trim();
   if (!texto) return;
-  suenos.push({ texto, cumplido: false });
   e.target.reset();
-  guardar();
+  cambiar(db.from('suenos').insert({ texto }));
 });
 
-document.addEventListener('visibilitychange', pintarContador);
-pintarContador();
-pintarSuenos();
+// Al volver a la app, trae lo que haya cambiado la otra persona
+document.addEventListener('visibilitychange', () => { if (!document.hidden) iniciar(); });
+iniciar();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');

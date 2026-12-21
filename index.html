@@ -7,22 +7,36 @@
   <title>Nosotros</title>
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="style.css">
+  <style>
+    [hidden] { display:none !important; }
+    #login { flex-direction:column; max-width:320px; margin:80px auto; padding:20px; }
+    #aviso { text-align:center; color:var(--rosa); padding:0 16px; }
+  </style>
 </head>
 <body>
-  <header>
-    <p id="dias">0</p>
-    <p id="texto">Elige el día en que empezamos</p>
-    <label>Nuestra fecha <input type="date" id="fecha"></label>
-  </header>
-  <main>
-    <h1>Sueños juntos</h1>
-    <form id="nuevo">
-      <input id="sueno" placeholder="Ver el mar contigo" aria-label="Nuevo sueño" maxlength="100" required>
-      <button>Agregar</button>
-    </form>
-    <p id="vacio">Todavía no hay sueños. Escribe el primero.</p>
-    <ul id="lista"></ul>
-  </main>
+  <p id="aviso" role="alert"></p>
+  <form id="login" hidden>
+    <input id="correo" type="email" placeholder="Correo" aria-label="Correo" required>
+    <input id="clave" type="password" placeholder="Contraseña" aria-label="Contraseña" required>
+    <button>Entrar</button>
+  </form>
+  <div id="app" hidden>
+    <header>
+      <p id="dias">0</p>
+      <p id="texto">Elige el día en que empezamos</p>
+      <label>Nuestra fecha <input type="date" id="fecha"></label>
+    </header>
+    <main>
+      <h1>Sueños juntos</h1>
+      <form id="nuevo">
+        <input id="sueno" placeholder="Ver el mar contigo" aria-label="Nuevo sueño" maxlength="100" required>
+        <button>Agregar</button>
+      </form>
+      <p id="vacio" hidden>Todavía no hay sueños. Escribe el primero.</p>
+      <ul id="lista"></ul>
+    </main>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
