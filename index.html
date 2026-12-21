@@ -17,6 +17,8 @@
     #capsulas li { display:block; padding:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
     #mapa { height:320px; border-radius:12px; z-index:0; color:#1d2147; }
     #nuevo-lugar { flex-direction:column; margin-top:8px; }
+    #nuevo-evento { flex-direction:column; }
+    #eventos li { justify-content:space-between; padding:6px 0; overflow-wrap:anywhere; }
   </style>
 </head>
 <body>
@@ -56,6 +58,14 @@
         <textarea id="nota" rows="3" placeholder="¿Por qué nos gustó?" aria-label="Por qué nos gustó" maxlength="300"></textarea>
         <button>Guardar lugar</button>
       </form>
+      <h1>Agenda</h1>
+      <form id="nuevo-evento">
+        <input id="evento" placeholder="Cita o fecha importante" aria-label="Cita o fecha importante" maxlength="60" required>
+        <input id="evento-fecha" type="date" aria-label="Fecha" required>
+        <label><input id="anual" type="checkbox"> Se repite cada año</label>
+        <button>Agendar</button>
+      </form>
+      <ul id="eventos"></ul>
     </main>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
@@ -63,5 +73,6 @@
   <script src="app.js"></script>
   <script src="capsula.js"></script>
   <script src="mapa.js"></script>
+  <script src="agenda.js"></script>
 </body>
 </html>
