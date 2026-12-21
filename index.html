@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1d2147">
+  <title>Nosotros</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <p id="dias">0</p>
+    <p id="texto">Elige el día en que empezamos</p>
+    <label>Nuestra fecha <input type="date" id="fecha"></label>
+  </header>
+  <main>
+    <h1>Sueños juntos</h1>
+    <form id="nuevo">
+      <input id="sueno" placeholder="Ver el mar contigo" aria-label="Nuevo sueño" maxlength="100" required>
+      <button>Agregar</button>
+    </form>
+    <p id="vacio">Todavía no hay sueños. Escribe el primero.</p>
+    <ul id="lista"></ul>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

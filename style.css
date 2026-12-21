@@ -1,0 +1,20 @@
+:root { --noche:#1d2147; --cielo:#2c3266; --luz:#ffd36e; --texto:#f3f1ff; --rosa:#ff8fab; }
+* { box-sizing: border-box; }
+body { margin:0; min-height:100vh; background:var(--noche); color:var(--texto); font-family:system-ui,sans-serif; color-scheme:dark; }
+header { text-align:center; padding:40px 20px 28px; background:var(--cielo); border-radius:0 0 50% 50% / 0 0 40px 40px; }
+#dias { margin:0; font:700 5rem Georgia,serif; color:var(--luz); }
+#texto { margin:0 0 16px; }
+main { max-width:480px; margin:auto; padding:20px; }
+h1 { font-family:Georgia,serif; font-size:1.5rem; }
+input, button { font:inherit; border:0; border-radius:10px; padding:11px; }
+input { background:#fff; color:#1d2147; color-scheme:light; }
+button { background:var(--rosa); color:#1d2147; font-weight:700; }
+form { display:flex; gap:8px; }
+#sueno { flex:1; min-width:0; }
+ul { list-style:none; padding:0; }
+li { display:flex; align-items:center; gap:8px; border-bottom:1px solid var(--cielo); }
+li button { background:none; color:var(--texto); font-weight:400; }
+.marcar { flex:1; text-align:left; overflow-wrap:anywhere; }
+.marcar::before { content:"☆ "; }
+.cumplido .marcar { color:var(--luz); }
+.cumplido .marcar::before { content:"★ "; }
