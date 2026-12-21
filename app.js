@@ -90,3 +90,7 @@ $('nuevo').addEventListener('submit', (e) => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) iniciar(); });
 iniciar();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
+$('salir').addEventListener('click', async () => {
+  await db.auth.signOut();
+  location.reload();
+});
