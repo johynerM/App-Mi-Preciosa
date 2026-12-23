@@ -55,3 +55,14 @@ button:active { transform:scale(.94); }
 #fuegos { position:fixed; inset:0; z-index:50; background:rgba(10,24,56,.82); opacity:0; transition:opacity .8s; }
 
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation:none !important; transition:none !important; } }
+
+/* Mapa moderno */
+#mapa { border:3px solid #fff; box-shadow:0 8px 24px #17405f33; border-radius:20px; }
+.leaflet-control-zoom { border:0 !important; box-shadow:0 4px 12px #17405f33 !important; border-radius:14px; overflow:hidden; }
+.leaflet-popup-content-wrapper { border-radius:16px; font-family:'Fredoka',sans-serif; color:var(--texto); }
+.leaflet-popup-content button { margin-top:6px; padding:4px 12px; }
+.marca span { display:block; font-size:30px; line-height:1; filter:drop-shadow(0 3px 3px #17405f55); animation:salto .6s ease; }
+@keyframes salto { 0% { transform:translateY(-14px) scale(.6); opacity:0; } 100% { transform:none; opacity:1; } }
+
+/* Avión de papel */
+.avion { position:fixed; z-index:60; pointer-events:none; }

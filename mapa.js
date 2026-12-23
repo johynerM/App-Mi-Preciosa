@@ -1,8 +1,14 @@
-const mapa = L.map('mapa').setView([4.6, -74.1], 5); // Colombia
-L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+const mapa = L.map('mapa', { zoomControl: false }).setView([4.6, -74.1], 5); // Colombia
+L.control.zoom({ position: 'bottomright' }).addTo(mapa);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
   maxZoom: 19,
-  attribution: '&copy; OpenStreetMap'
+  subdomains: 'abcd',
+  attribution: '&copy; OpenStreetMap &copy; CARTO'
 }).addTo(mapa);
+
+const corazon = (emoji) => L.divIcon({
+  className: 'marca', html: '<span>' + emoji + '</span>', iconSize: [36, 36], iconAnchor: [18, 32], popupAnchor: [0, -30]
+});
 const marcadores = L.layerGroup().addTo(mapa);
 let punto = null; // marcador del lugar que se está creando
 
@@ -31,7 +37,7 @@ async function cargarLugares() {
   const { data, error } = await db.from('lugares').select('*');
   if (error) return avisar(error.message);
   marcadores.clearLayers();
-  data.forEach((l) => L.marker([l.lat, l.lng]).bindPopup(contenido(l)).addTo(marcadores));
+  data.forEach((l) => L.marker([l.lat, l.lng], { icon: corazon('💙') }).bindPopup(contenido(l)).addTo(marcadores));
 }
 
 function quitarPunto() {
@@ -42,7 +48,7 @@ function quitarPunto() {
 
 mapa.on('click', (e) => {
   quitarPunto();
-  punto = L.marker(e.latlng).addTo(mapa);
+  punto = L.marker(e.latlng, { icon: corazon('📍') }).addTo(mapa);
   $('nuevo-lugar').hidden = false;
 });
 
