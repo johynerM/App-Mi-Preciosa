@@ -68,6 +68,7 @@ $('v-borrar').addEventListener('click', async () => {
   if (!confirm('¿Borrar esta foto para los dos?')) return;
   const { error } = await db.storage.from('fotos').remove([abierta.path]);
   if (error) return avisar(error.message);
+  if (perfilActual.fondo_foto === abierta.path) await ponerFondoFoto(null); // era tu fondo
   cerrar();
   cargarFotos();
 });

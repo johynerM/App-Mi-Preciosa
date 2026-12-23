@@ -15,9 +15,14 @@ async function pintarFondoFoto(ruta) {
   document.body.style.removeProperty('--foto');
   if (!ruta) return;
   const { data } = await db.storage.from('fotos').createSignedUrl(ruta, 3600);
-  if (!data) return; // la foto ya no existe
-  document.body.style.setProperty('--foto', 'url("' + data.signedUrl + '")');
-  document.body.classList.add('con-foto');
+  if (!data) return;
+  // Solo se usa si la foto realmente carga (si fue borrada, no se aplica)
+  const prueba = new Image();
+  prueba.onload = () => {
+    document.body.style.setProperty('--foto', 'url("' + data.signedUrl + '")');
+    document.body.classList.add('con-foto');
+  };
+  prueba.src = data.signedUrl;
 }
 
 function aplicarEstilo(p) {
