@@ -66,3 +66,18 @@ button:active { transform:scale(.94); }
 
 /* Avión de papel */
 .avion { position:fixed; z-index:60; pointer-events:none; }
+
+/* Mi estilo */
+body[data-color="verde"] { --celeste:#9be3b4; --cielo:#e3f8ea; }
+body[data-color="naranja"] { --celeste:#ffcf9a; --cielo:#fff0dd; }
+body[data-color="rosa"] { --celeste:#ffb3c7; --cielo:#ffe6ee; }
+body[data-fondo="atardecer"] { background:linear-gradient(#ffd9a8, #ffc4d6 60%, #fff); }
+body[data-fondo="bosque"] { background:linear-gradient(#cdeed6, #fff 60%); }
+body[data-fondo="noche"] { background:#12233f; --texto:#e8f4ff; }
+body[data-fondo="noche"] header { background:linear-gradient(#1d3b63, #12233f); }
+input, textarea, select, #pestanas button, #avisos, #salir, #login, footer, .leaflet-popup-content-wrapper { color:#17405f; }
+#pestanas .activa { color:#fff; }
+#form-estilo { flex-direction:column; }
+#form-estilo label { display:flex; flex-direction:column; gap:4px; font-weight:600; }
+select { font:inherit; border:2px solid var(--celeste); border-radius:12px; padding:10px; background:#fff; }
+#saludo { margin:0 0 4px; font-weight:600; }

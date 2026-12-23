@@ -8,6 +8,7 @@
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.css">
   <link rel="stylesheet" href="style.css">
   <style>
     [hidden] { display:none !important; }
@@ -33,6 +34,7 @@
   <div id="app" hidden>
     <header>
       <button id="avisos" type="button">Activar notificaciones</button>
+      <p id="saludo"></p>
       <p id="nombres">Cielito &amp; Cachetes</p>
       <p id="adornos" aria-hidden="true">🌷 🐶 👒 🐶 🌷</p>
       <p id="dias">0</p>
@@ -45,6 +47,7 @@
       <button data-ir="capsula">💌 Cápsula</button>
       <button data-ir="lugares">📍 Lugares</button>
       <button data-ir="agenda">📅 Agenda</button>
+      <button data-ir="estilo">⚙️ Mi estilo</button>
     </nav>
     <main>
       <section id="s-suenos">
@@ -86,6 +89,16 @@
       </form>
       <ul id="eventos"></ul>
       </section>
+      <section id="s-estilo" hidden>
+      <h1>⚙️ Mi estilo</h1>
+      <p>Esto solo lo ves tú; cada uno elige el suyo.</p>
+      <form id="form-estilo">
+        <label>Fondo <select id="fondo"><option value="cielo">Cielo</option><option value="atardecer">Atardecer</option><option value="bosque">Bosque</option><option value="noche">Noche</option></select></label>
+        <label>Color <select id="color"><option value="celeste">Celeste</option><option value="verde">Verde</option><option value="naranja">Naranja</option><option value="rosa">Rosa</option></select></label>
+        <label>Cómo quieres que te salude <input id="apodo" maxlength="30" placeholder="Mi cielito"></label>
+        <button>Guardar mi estilo</button>
+      </form>
+      </section>
       <button id="salir" type="button">Cerrar sesión</button>
     </main>
     <footer>💛 💚 De tu cielito para mi cachetes 💛 💚</footer>
@@ -100,11 +113,14 @@
   </svg>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@maplibre/maplibre-gl-leaflet@0.1.4/leaflet-maplibre-gl.js"></script>
   <script src="app.js"></script>
   <script src="capsula.js"></script>
   <script src="mapa.js"></script>
   <script src="agenda.js"></script>
   <script src="notificaciones.js"></script>
   <script src="animaciones.js"></script>
+  <script src="estilo.js"></script>
 </body>
 </html>

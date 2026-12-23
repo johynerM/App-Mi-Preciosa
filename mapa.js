@@ -1,10 +1,13 @@
 const mapa = L.map('mapa', { zoomControl: false }).setView([4.6, -74.1], 5); // Colombia
 L.control.zoom({ position: 'bottomright' }).addTo(mapa);
-L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
-  maxZoom: 19,
-  subdomains: 'abcd',
-  attribution: '&copy; OpenStreetMap &copy; CARTO'
-}).addTo(mapa);
+if (L.maplibreGL && window.maplibregl) {
+  L.maplibreGL({
+    style: 'https://tiles.openfreemap.org/styles/liberty',
+    attribution: '<a href="https://openfreemap.org">OpenFreeMap</a> &copy; OpenMapTiles Data from <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(mapa);
+} else {
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; OpenStreetMap' }).addTo(mapa);
+}
 
 const corazon = (emoji) => L.divIcon({
   className: 'marca', html: '<span>' + emoji + '</span>', iconSize: [36, 36], iconAnchor: [18, 32], popupAnchor: [0, -30]
