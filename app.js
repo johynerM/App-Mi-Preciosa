@@ -83,12 +83,13 @@ function pintarSuenos(suenos) {
 async function cargar() {
   const [suenos, ajustes] = await Promise.all([
     db.from('suenos').select('*').order('id'),
-    db.from('ajustes').select('fecha').maybeSingle()
+    db.from('ajustes').select('fecha, titulo, frase, pie').maybeSingle()
   ]);
   if (suenos.error || ajustes.error) return avisar((suenos.error || ajustes.error).message);
   avisar();
   pintarSuenos(suenos.data);
   pintarContador(ajustes.data?.fecha);
+  if (ajustes.data) pintarTextos(ajustes.data);
 }
 
 async function iniciar() {

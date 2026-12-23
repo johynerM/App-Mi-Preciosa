@@ -26,7 +26,7 @@
 <body>
   <p id="aviso" role="alert"></p>
   <form id="login" hidden>
-    <p id="bienvenida">Cielito &amp; Cachetes 💙</p>
+    <p id="bienvenida">Nosotros 💙</p>
     <input id="correo" type="email" placeholder="Correo" aria-label="Correo" required>
     <input id="clave" type="password" placeholder="Contraseña" aria-label="Contraseña" required>
     <button>Entrar</button>
@@ -35,18 +35,19 @@
     <header>
       <button id="avisos" type="button">Activar notificaciones</button>
       <p id="saludo"></p>
-      <p id="nombres">Cielito &amp; Cachetes</p>
+      <p id="nombres"></p>
       <p id="adornos" aria-hidden="true">🌷 🐶 👒 🐶 🌷</p>
       <p id="dias">0</p>
       <p id="texto">Elige el día en que empezamos</p>
       <label>Nuestra fecha <input type="date" id="fecha"></label>
-      <p id="frase">“Te amo como a nadie he amado y como jamás lo haré”</p>
+      <p id="frase"></p>
     </header>
     <nav id="pestanas">
       <button data-ir="suenos" class="activa">⭐ Sueños</button>
       <button data-ir="capsula">💌 Cápsula</button>
       <button data-ir="lugares">📍 Lugares</button>
       <button data-ir="agenda">📅 Agenda</button>
+      <button data-ir="fotos">🖼️ Fotos</button>
       <button data-ir="estilo">⚙️ Mi estilo</button>
     </nav>
     <main>
@@ -89,6 +90,12 @@
       </form>
       <ul id="eventos"></ul>
       </section>
+      <section id="s-fotos" hidden>
+      <h1>🖼️ Fotos</h1>
+      <p>Solo las ven ustedes dos.</p>
+      <label id="subir-caja">📷 Subir fotos <input id="subir" type="file" accept="image/*" multiple hidden></label>
+      <div id="galeria"></div>
+      </section>
       <section id="s-estilo" hidden>
       <h1>⚙️ Mi estilo</h1>
       <p>Esto solo lo ves tú; cada uno elige el suyo.</p>
@@ -98,10 +105,19 @@
         <label>Cómo quieres que te salude <input id="apodo" maxlength="30" placeholder="Mi cielito"></label>
         <button>Guardar mi estilo</button>
       </form>
+      <button id="quitar-foto" type="button">Quitar foto de fondo</button>
+      <h1>💑 Textos de los dos</h1>
+      <p>Estos los ven los dos.</p>
+      <form id="form-textos">
+        <label>Título <input id="t-titulo" maxlength="40"></label>
+        <label>Frase <input id="t-frase" maxlength="200"></label>
+        <label>Dedicatoria del pie <input id="t-pie" maxlength="80"></label>
+        <button>Guardar textos</button>
+      </form>
       </section>
       <button id="salir" type="button">Cerrar sesión</button>
     </main>
-    <footer>💛 💚 De tu cielito para mi cachetes 💛 💚</footer>
+    <footer id="pie"></footer>
   </div>
   <svg id="arbol" viewBox="0 0 80 100" aria-hidden="true">
     <rect x="35" y="82" width="10" height="14" fill="#8b5a2b"/>
@@ -111,6 +127,10 @@
     <circle class="luz" cx="26" cy="68" r="3" fill="#8fd3f4" style="animation-delay:.8s"/><circle class="luz" cx="54" cy="78" r="3" fill="#ff9f1c" style="animation-delay:1.2s"/>
     <circle class="luz" cx="38" cy="76" r="3" fill="#ff4d6d" style="animation-delay:.6s"/><circle class="luz" cx="62" cy="66" r="3" fill="#fff" style="animation-delay:1s"/>
   </svg>
+  <div id="visor" hidden>
+    <img id="visor-img" alt="Foto ampliada">
+    <div><button id="v-fondo">🖼️ Usar de fondo</button><button id="v-borrar">Borrar</button><button id="v-cerrar">Cerrar</button></div>
+  </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@5.24.0/dist/maplibre-gl.js"></script>
@@ -122,5 +142,6 @@
   <script src="notificaciones.js"></script>
   <script src="animaciones.js"></script>
   <script src="estilo.js"></script>
+  <script src="fotos.js"></script>
 </body>
 </html>
