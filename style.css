@@ -27,3 +27,31 @@ li button { background:none; border:0; color:var(--texto); font-weight:400; }
 #salir { margin-top:24px; }
 #login { background:#fff; border-radius:20px; box-shadow:0 6px 20px #8fd3f466; gap:10px; }
 footer { text-align:center; padding:18px; margin-top:20px; font-weight:600; border-top:6px solid var(--verde); background:var(--amarillo); }
+
+/* Pestañas */
+#pestanas { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; padding:16px 12px 0; }
+#pestanas button { background:#fff; color:var(--texto); border-color:var(--celeste); }
+#pestanas .activa { background:var(--verde); border-color:var(--verde); color:#fff; }
+
+/* Animaciones y transiciones */
+main section:not([hidden]) { animation:entrar .5s ease both; }
+@keyframes entrar { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:none; } }
+button { transition:transform .15s, filter .15s, background .2s; }
+button:hover { filter:brightness(1.08); }
+button:active { transform:scale(.94); }
+#adornos { animation:flotar 3s ease-in-out infinite; }
+@keyframes flotar { 50% { transform:translateY(-5px); } }
+#dias { animation:latido 2.4s ease-in-out infinite; }
+@keyframes latido { 50% { transform:scale(1.04); } }
+.cumplido .marcar::before { display:inline-block; animation:pop .4s ease; }
+@keyframes pop { 50% { transform:scale(1.6) rotate(20deg); } }
+
+/* Arbolito */
+#arbol { position:fixed; right:8px; bottom:8px; width:72px; pointer-events:none; z-index:5; }
+.luz { animation:brillar 1.6s ease-in-out infinite alternate; }
+@keyframes brillar { from { opacity:.25; } to { opacity:1; } }
+
+/* Fuegos artificiales */
+#fuegos { position:fixed; inset:0; z-index:50; background:rgba(10,24,56,.82); opacity:0; transition:opacity .8s; }
+
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { animation:none !important; transition:none !important; } }

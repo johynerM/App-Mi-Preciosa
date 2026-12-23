@@ -13,12 +13,25 @@ async function cambiar(consulta) {
   return !error;
 }
 
+let contado = false;
+// La primera vez sube número por número hasta el total (unos 4,5 segundos)
+function animarContador(total) {
+  if (contado || matchMedia('(prefers-reduced-motion: reduce)').matches) { $('dias').textContent = total; return; }
+  contado = true;
+  const inicio = performance.now();
+  (function paso(ahora) {
+    const t = Math.min((ahora - inicio) / 4500, 1);
+    $('dias').textContent = Math.round(total * (1 - Math.pow(1 - t, 1.6)));
+    if (t < 1) requestAnimationFrame(paso);
+  })(inicio);
+}
+
 function pintarContador(fecha) {
   if (!fecha) return;
   const [a, m, d] = fecha.split('-').map(Number);
   const hoy = new Date();
   $('fecha').value = fecha;
-  $('dias').textContent = (Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(a, m - 1, d)) / 86400000;
+  animarContador((Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) - Date.UTC(a, m - 1, d)) / 86400000);
   $('texto').textContent = 'días juntos';
 }
 
@@ -90,10 +103,7 @@ $('nuevo').addEventListener('submit', (e) => {
 document.addEventListener('visibilitychange', () => { if (!document.hidden) iniciar(); });
 iniciar();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js');
-$('salir').addEventListener('click', async () => {
-  await db.auth.signOut();
-  location.reload();
-});
+
 $('salir').addEventListener('click', async () => {
   await db.auth.signOut({ scope: 'local' });
   location.reload();
