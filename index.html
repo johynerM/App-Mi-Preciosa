@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1d2147">
+  <meta name="theme-color" content="#8fd3f4">
   <title>Nosotros</title>
   <link rel="manifest" href="manifest.json">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Pacifico&display=swap">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="style.css">
   <style>
@@ -13,9 +14,9 @@
     #login { flex-direction:column; max-width:320px; margin:80px auto; padding:20px; }
     #aviso { text-align:center; color:var(--rosa); padding:0 16px; }
     #nueva-capsula { flex-direction:column; }
-    textarea { font:inherit; border:0; border-radius:10px; padding:11px; background:#fff; color:#1d2147; }
+    textarea { font:inherit; border:0; border-radius:10px; padding:11px; background:#fff; color:#17405f; }
     #capsulas li { display:block; padding:12px 0; white-space:pre-wrap; overflow-wrap:anywhere; }
-    #mapa { height:320px; border-radius:12px; z-index:0; color:#1d2147; }
+    #mapa { height:320px; border-radius:12px; z-index:0; color:#17405f; }
     #nuevo-lugar { flex-direction:column; margin-top:8px; }
     #nuevo-evento { flex-direction:column; }
     #eventos li { justify-content:space-between; padding:6px 0; overflow-wrap:anywhere; }
@@ -24,6 +25,7 @@
 <body>
   <p id="aviso" role="alert"></p>
   <form id="login" hidden>
+    <p id="bienvenida">Cielito &amp; Cachetes 💙</p>
     <input id="correo" type="email" placeholder="Correo" aria-label="Correo" required>
     <input id="clave" type="password" placeholder="Contraseña" aria-label="Contraseña" required>
     <button>Entrar</button>
@@ -31,19 +33,22 @@
   <div id="app" hidden>
     <header>
       <button id="avisos" type="button">Activar notificaciones</button>
+      <p id="nombres">Cielito &amp; Cachetes</p>
+      <p id="adornos" aria-hidden="true">🌷 🐶 👒 🐶 🌷</p>
       <p id="dias">0</p>
       <p id="texto">Elige el día en que empezamos</p>
       <label>Nuestra fecha <input type="date" id="fecha"></label>
+      <p id="frase">“Te amo como a nadie he amado y como jamás lo haré”</p>
     </header>
     <main>
-      <h1>Sueños juntos</h1>
+      <h1>⭐ Sueños juntos</h1>
       <form id="nuevo">
         <input id="sueno" placeholder="Ver el mar contigo" aria-label="Nuevo sueño" maxlength="100" required>
         <button>Agregar</button>
       </form>
       <p id="vacio" hidden>Todavía no hay sueños. Escribe el primero.</p>
       <ul id="lista"></ul>
-      <h1>Cápsula del tiempo</h1>
+      <h1>💌 Cápsula del tiempo</h1>
       <form id="nueva-capsula">
         <input id="titulo" placeholder="Título" aria-label="Título" maxlength="60" required>
         <textarea id="mensaje" rows="5" placeholder="Tu mensaje" aria-label="Mensaje" maxlength="3000" required></textarea>
@@ -51,7 +56,7 @@
         <button>Guardar cápsula</button>
       </form>
       <ul id="capsulas"></ul>
-      <h1>Nuestros lugares</h1>
+      <h1>📍 Nuestros lugares</h1>
       <p>Toca el mapa donde quieras guardar un lugar.</p>
       <div id="mapa"></div>
       <form id="nuevo-lugar" hidden>
@@ -59,7 +64,7 @@
         <textarea id="nota" rows="3" placeholder="¿Por qué nos gustó?" aria-label="Por qué nos gustó" maxlength="300"></textarea>
         <button>Guardar lugar</button>
       </form>
-      <h1>Agenda</h1>
+      <h1>📅 Agenda</h1>
       <form id="nuevo-evento">
         <input id="evento" placeholder="Cita o fecha importante" aria-label="Cita o fecha importante" maxlength="60" required>
         <input id="evento-fecha" type="date" aria-label="Fecha" required>
@@ -69,6 +74,7 @@
       <ul id="eventos"></ul>
       <button id="salir" type="button">Cerrar sesión</button>
     </main>
+    <footer>💛 💚 Para mi cielito, de tu cachetes 💛 💚</footer>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
